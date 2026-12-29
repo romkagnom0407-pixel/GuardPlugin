@@ -1,0 +1,48 @@
+name: NationalGuard
+version: 1.0.0
+main: ru.server.nationalguard.NationalGuardPlugin
+author: Server
+description: National Guard plugin for Minecraft 1.12.2
+
+softdepend: [LuckPerms, WorldGuard, Essentials, CoreProtect]
+
+commands:
+  guard:
+    description: Управление гвардией, правила, информация и список команд
+    usage: /guard <ник|rules|info|commands>
+
+  unguard:
+    description: Снять игрока с гвардии
+    usage: /unguard <ник>
+    permission: nationalguard.manage
+
+  end:
+    description: Выдать игроку доступ в Энд
+    usage: /end <ник>
+    permission: nationalguard.end
+
+  dend:
+    description: Забрать у игрока доступ в Энд
+    usage: /dend <ник>
+    permission: nationalguard.end
+
+  pref:
+    description: Установить игроку префикс
+    usage: /pref <ник> <префикс>
+    permission: nationalguard.prefix
+
+permissions:
+  nationalguard.manage:
+    default: op
+
+  nationalguard.end:
+    default: false
+
+  nationalguard.prefix:
+    default: false
+
+  nationalguard.rules:
+    default: false
+
+  nationalguard.guard:
+    default: false
